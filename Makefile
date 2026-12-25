@@ -1,4 +1,4 @@
-.PHONY: build release test lint fmt check clean install release-patch release-minor release-major nix-fmt-check nix-eval nix-shell-check nix-check nix-ci ci-tools coverage
+.PHONY: build release test lint msrv fmt check clean install release-patch release-minor release-major nix-fmt-check nix-eval nix-shell-check nix-check nix-ci ci-tools coverage
 
 build:
 	cargo build
@@ -12,6 +12,12 @@ test:
 lint:
 	cargo fmt -- --check
 	cargo clippy -- -D warnings
+
+# The rust-version Cargo.toml declares, checked with that exact toolchain.
+MSRV := $(shell sed -n 's/^rust-version *= *"\(.*\)"/\1/p' Cargo.toml)
+
+msrv:
+	cargo +$(MSRV) check --locked --all-targets
 
 fmt:
 	cargo fmt
