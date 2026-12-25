@@ -105,7 +105,7 @@ jobs:
         shell: bash
         run: |
           uv venv "${RUNNER_TEMP}/build-venv"
-          uv pip install --python "${RUNNER_TEMP}/build-venv/bin/python" cargo-zigbuild ziglang
+          uv pip install --python "${RUNNER_TEMP}/build-venv/bin/python" cargo-zigbuild==0.24.1 ziglang==0.17.1
           echo "${RUNNER_TEMP}/build-venv/bin" >> "$GITHUB_PATH"
 
       - name: Build binary (arm64 linux via cargo-zigbuild)
